@@ -18,23 +18,16 @@ const savealldata = (allData) => {
 const addPerson = (id, fname, lname, age, city) => {
     const allData = loadInfo()
 
-    const duplicatedData = allData.filter((obj) => {
-        return obj.id === id
+    allData.push({
+        id: id,
+        fname: fname,
+        lname: lname,
+        age: age,
+        city: city
     })
 
-    if (duplicatedData.length == 0) {
-        allData.push({
-            id: id,
-            fname: fname,
-            lname: lname,
-            age: age,
-            city: city
-        })
-        savealldata(allData)
-        console.log("data added successfully")
-    } else {
-        console.log("ERROR DUPLICATED DATA")
-    }
+    savealldata(allData)
+    console.log("data added successfully")
 }
 
 const deleteData = (id) => {
@@ -77,8 +70,6 @@ const listData = () => {
 }
 
 module.exports = {
-    loadInfo,
-    savealldata,
     addPerson,
     deleteData,
     deleteAllData,
