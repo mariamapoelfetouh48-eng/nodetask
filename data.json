@@ -1,0 +1,72 @@
+[
+  {
+    "id": 1,
+    "fname": "islam",
+    "lname": "mohamed",
+    "age": 22,
+    "city": "alex"
+  },
+  {
+    "id": 2,
+    "fname": "ahmed",
+    "lname": "ali",
+    "age": 25,
+    "city": "cairo"
+  },
+  {
+    "id": 3,
+    "fname": "sara",
+    "lname": "ahmed",
+    "age": 21,
+    "city": "alex"
+  },
+  {
+    "id": 4,
+    "fname": "mohamed",
+    "lname": "essam",
+    "age": 26,
+    "city": "cairo"
+  },
+  {
+    "id": 5,
+    "fname": "aya",
+    "lname": "zaki",
+    "age": 24,
+    "city": "mansoura"
+  },
+  {
+    "id": 6,
+    "fname": "omar",
+    "lname": "hassan",
+    "age": 23,
+    "city": "tanta"
+  },
+  {
+    "id": 7,
+    "fname": "nour",
+    "lname": "ali",
+    "age": 27,
+    "city": "aswan"
+  },
+  {
+    "id": 8,
+    "fname": "khaled",
+    "lname": "mostafa",
+    "age": 30,
+    "city": "luxor"
+  },
+  {
+    "id": 9,
+    "fname": "fatma",
+    "lname": "emad",
+    "age": 20,
+    "city": "sohag"
+  },
+  {
+    "id": 10,
+    "fname": "youssef",
+    "lname": "samy",
+    "age": 29,
+    "city": "port said"
+  }
+]
