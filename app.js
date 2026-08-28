@@ -1,4 +1,5 @@
 const readline = require("readline");
+
 const rl = readline.createInterface({
     input: process.stdin,
     output: process.stdout
@@ -7,230 +8,137 @@ const rl = readline.createInterface({
 let people = [];
 
 function addPeople() {
-    let count = 0;
+    console.log("Enter data for 10 people\n");
 
-    function addPerson() {
-        let person = {};
-
-        console.log(`\n=========== ADD PERSON ${count + 1} OF 10 ===========`);
-
-        function askField(field) {
-            switch (field) {
-                case "id":
-                    rl.question("  ID: ", (value) => {
-                        let id = Number(value);
-
-                        if (value.trim() === "" || !Number.isInteger(id) || id <= 0) {
-                            console.log("  Invalid ID. ID must be a positive number.\n");
-                            askField("id"); 
-                        } else {
-                            person.id = id;
-                            askField("firstName");
-                        }
-                    });
-                    break;
-
-                case "firstName":
-                    rl.question("  First Name: ", (value) => {
-                        if (value.trim() === "") {
-                            console.log("  First name cannot be empty.\n");
-                            askField("firstName");
-                        } else {
-                            person.firstName = value.trim();
-                            askField("lastName");
-                        }
-                    });
-                    break;
-
-                case "lastName":
-                    rl.question("  Last Name: ", (value) => {
-                        if (value.trim() === "") {
-                            console.log("  Last name cannot be empty.\n");
-                            askField("lastName");
-                        } else {
-                            person.lastName = value.trim();
-                            askField("age");
-                        }
-                    });
-                    break;
-
-                case "age":
-                    rl.question("  Age: ", (value) => {
-                        let age = Number(value);
-
-                        if (value.trim() === "" || !Number.isInteger(age) || age <= 0 || age > 120) {
-                            console.log("  Invalid age. Age must be a number between 1 and 120.\n");
-                            askField("age");
-                        } else {
-                            person.age = age;
-                            askField("city");
-                        }
-                    });
-                    break;
-
-                case "city":
-                    rl.question("  City: ", (value) => {
-                        if (value.trim() === "") {
-                            console.log("  City cannot be empty.\n");
-                            askField("city");
-                        } else {
-                            person.city = value.trim();
-                            people.push(person);
-                            count++;
-                            console.log(`\n  [PERSON ${count} ADDED SUCCESSFULLY]\n`);
-                            if (count < 10) {
-                                addPerson();
-                            } else {
-                                console.log("------------------------------------------");
-                                console.log("        10 PEOPLE ADDED SUCCESSFULLY!");
-                                console.log("------------------------------------------");
-                                showMenu();
-                            }
-                        }
-                    });
-                    break;
-            }
-        }
-        askField("id");
-    }
-    addPerson();
-}
-
-function viewAllPeople() {
-    if (people.length === 0) {
-        console.log("\nThere are no people in the list.\n");
-        showMenu();
-        return;
-    }
-
-    console.log("\n============== ALL PEOPLE ==============\n");
-    people.forEach((person) => {
-        console.log(`  ID: ${person.id}`);
-        console.log(`  Name: ${person.firstName} ${person.lastName}`);
-        console.log(`  Age: ${person.age}`);
-        console.log(`  City: ${person.city}`);
-        console.log("  ------------------------------");
-    });
-
-    showMenu();
-}
-
-function viewSpecificPerson() {
-    if (people.length === 0) {
-        console.log("\nThere are no people in the list.\n");
-        showMenu();
-        return;
-    }
-
-    rl.question("  Enter person ID: ", (id) => {
-        let person = people.find((p) => p.id === Number(id));
-
-        if (person) {
-            console.log("\n========== PERSON INFORMATION ==========");
-            console.log(`  ID: ${person.id}`);
-            console.log(`  First Name: ${person.firstName}`);
-            console.log(`  Last Name: ${person.lastName}`);
-            console.log(`  Age: ${person.age}`);
-            console.log(`  City: ${person.city}`);
-        } else {
-            console.log("\n  Person not found.\n");
+    function addPerson(i) {
+        if (i === 10) {
+            showMenu();
+            return;
         }
 
-        showMenu();
-    });
-}
-function deleteAllPeople() {
-    people = [];
-    console.log("\n  All people have been deleted.\n");
-    showMenu();
-}
+        console.log("Person " + (i + 1) + ":");
 
-function deleteSpecificPerson() {
-    if (people.length === 0) {
-        console.log("\nThere are no people in the list.\n");
-        showMenu();
-        return;
+        rl.question("ID: ", (id) => {
+            rl.question("First name: ", (firstName) => {
+                rl.question("Last name: ", (lastName) => {
+                    rl.question("Age: ", (age) => {
+                        rl.question("City: ", (city) => {
+                            people.push({
+                                id: Number(id),
+                                firstName: firstName,
+                                lastName: lastName,
+                                age: Number(age),
+                                city: city
+                            });
+                            addPerson(i + 1);
+                        });
+                    });
+                });
+            });
+        });
     }
 
-    rl.question("  Enter person ID to delete: ", (id) => {
-        let index = people.findIndex((p) => p.id === Number(id));
-
-        if (index !== -1) {
-            people.splice(index, 1);
-            console.log("\n  Person deleted successfully.\n");
-        } else {
-            console.log("\n  Person not found.\n");
-        }
-        showMenu();
-    });
-}
-
-function showNamesAndCities() {
-    if (people.length === 0) {
-        console.log("\nThere are no people in the list.\n");
-        showMenu();
-        return;
-    }
-
-    console.log("\n========== FULL NAME & CITY ==========\n");
-
-    people.forEach((person) => {
-        console.log(`  ${person.firstName} ${person.lastName}  ->  ${person.city}`);
-    });
-
-    showMenu();
+    addPerson(0);
 }
 
 function showMenu() {
     console.log(`
-====================================
-          PEOPLE MANAGEMENT
-====================================
-
-  1. View all people
-  2. View a specific person by ID
-  3. Delete all people
-  4. Delete a specific person by ID
-  5. View the full name and city of each person
-  6. Exit
+MENU
+1. View all people
+2. View a specific person
+3. Delete all people
+4. Delete a specific person
+5. View full name and city
+6. Exit
 `);
 
-    rl.question("  Choose an option (1-6): ", (choice) => {
+    rl.question("Choose option: ", (choice) => {
         switch (choice) {
             case "1":
-                viewAllPeople();
+                viewAll();
                 break;
-
             case "2":
-                viewSpecificPerson();
+                viewSpecific();
                 break;
-
             case "3":
-                deleteAllPeople();
+                deleteAll();
                 break;
-
             case "4":
-                deleteSpecificPerson();
+                deleteSpecific();
                 break;
-
             case "5":
-                showNamesAndCities();
+                viewNames();
                 break;
-
             case "6":
-                console.log("\n  Goodbye!\n");
                 rl.close();
                 break;
-
             default:
-                console.log("\n  Invalid option. Please choose a number from 1 to 6.\n");
                 showMenu();
         }
     });
 }
 
-console.log("====================================");
-console.log("   PLEASE ENTER DATA FOR 10 PEOPLE");
-console.log("====================================");
+function viewAll() {
+    if (people.length === 0) {
+        console.log("\nNo people found.\n");
+        showMenu();
+        return;
+    }
+
+    people.forEach((p) => {
+        console.log(p.id + " | " + p.firstName + " " + p.lastName + " | " + p.age + " | " + p.city);
+    });
+
+    showMenu();
+}
+
+function viewSpecific() {
+    rl.question("\nEnter ID: ", (id) => {
+        let person = people.find((p) => p.id === Number(id));
+
+        if (person) {
+            console.log(person.id + " | " + person.firstName + " " + person.lastName + " | " + person.age + " | " + person.city);
+        } else {
+            console.log("\nPerson not found.\n");
+        }
+
+        showMenu();
+    });
+}
+
+function deleteAll() {
+    people = [];
+    console.log("\nAll people deleted.\n");
+    showMenu();
+}
+
+function deleteSpecific() {
+    rl.question("\nEnter ID: ", (id) => {
+        let index = people.findIndex((p) => p.id === Number(id));
+
+        if (index !== -1) {
+            people.splice(index, 1);
+            console.log("\nPerson deleted.\n");
+        } else {
+            console.log("\nPerson not found.\n");
+        }
+
+        showMenu();
+    });
+}
+
+function viewNames() {
+    if (people.length === 0) {
+        console.log("\nNo people found.\n");
+        showMenu();
+        return;
+    }
+
+    people.forEach((p) => {
+        console.log(p.firstName + " " + p.lastName + " | " + p.city);
+    });
+
+    showMenu();
+}
 
 addPeople();
